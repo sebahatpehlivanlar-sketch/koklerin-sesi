@@ -1,0 +1,865 @@
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Köklerin Sesi – Karadeniz Yılbaşı Yolculuğu | One Beat, Many Roots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #14532d;
+      --soft: #dcfce7;
+      --accent: #ea580c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      transition: background-color 0.25s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .theme-header { background-color: var(--primary); transition: background-color 0.3s ease; }
+    .theme-border { border-color: var(--soft); transition: border-color 0.3s ease; }
+    .theme-primary-bg { background-color: var(--primary); transition: background-color 0.3s ease; }
+    .theme-primary-text { color: var(--primary); transition: color 0.3s ease; }
+    .theme-soft-bg { background-color: var(--soft); transition: background-color 0.3s ease; }
+    .theme-accent-bg { background: linear-gradient(135deg, var(--accent), #c2410c); }
+    .theme-stop-active {
+      background-color: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
+    .theme-tab-active {
+      background-color: var(--primary) !important;
+      color: #ffffff !important;
+      border-color: var(--primary) !important;
+    }
+    .theme-info-box {
+      background-color: var(--soft);
+      border-left: 4px solid var(--primary);
+    }
+
+    .serender-mini {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background-color: #ffffff;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .motif-svg {
+      width: 64px;
+      height: 64px;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr 255px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="theme-header text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h1 id="appTitle" class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">
+          Köklerin Sesi – Karadeniz Yılbaşı Yolculuğu <span class="font-semibold text-white/85 text-xs sm:text-sm">| Voice of the Roots – Black Sea New Year Journey</span>
+        </h1>
+        <p class="text-[11px] sm:text-xs text-white/90 font-medium">
+          One Beat, Many Roots – eTwinning | Çayeli Merkez Atatürk Ortaokulu
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="passportBadge" class="bg-white/20 backdrop-blur-sm border border-white/25 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap">
+          Kültür Pasaportu: 0 / 7
+        </span>
+
+        <div class="inline-flex bg-white/15 p-1 rounded-full border border-white/20" role="tablist" aria-label="Language selection">
+          <button
+            id="langTrBtn"
+            type="button"
+            onclick="setLang('tr')"
+            class="px-3.5 py-1 rounded-full text-xs font-bold transition-all bg-white text-slate-900 shadow-sm cursor-pointer"
+          >
+            Türkçe
+          </button>
+          <button
+            id="langEnBtn"
+            type="button"
+            onclick="setLang('en')"
+            class="px-3.5 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/15 cursor-pointer"
+          >
+            English
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bg-white border-b-2 theme-border" aria-label="Kültürel Duraklar / Cultural Stops">
+      <div id="stopsNav" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 grid workspace-grid grid-cols-1 gap-4 items-start">
+
+    <!-- LEFT COLUMN -->
+    <section class="bg-white border-2 theme-border rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+        <h2 id="stopName" class="text-xl sm:text-2xl font-extrabold theme-primary-text">1. Rize</h2>
+        <span id="stopTrad" class="theme-soft-bg theme-primary-text px-3 py-1 rounded-full text-xs font-bold">
+          Kalandar (Rumi Takvim: 13–14 Ocak)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4" role="tablist">
+        <button id="tStory" type="button" class="tab-btn theme-tab-active px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer" onclick="openTab('tabStory', this)">
+          Hikâye & Akşamlar / Story & Evenings
+        </button>
+        <button id="tItems" type="button" class="tab-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer" onclick="openTab('tabItems', this)">
+          Yiyecekler & Görseller / Foods & Visuals
+        </button>
+        <button id="tQuiz" type="button" class="tab-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer" onclick="openTab('tabQuiz', this)">
+          Değerlendirme / Quiz
+        </button>
+        <button id="tRefs" type="button" class="tab-btn px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer" onclick="openTab('tabRefs', this)">
+          Kaynakça & Notlar / References & Notes
+        </button>
+      </div>
+
+      <div id="tabStory" class="tab-panel space-y-3 text-sm leading-relaxed text-slate-800"></div>
+      <div id="tabItems" class="tab-panel hidden"></div>
+      <div id="tabQuiz" class="tab-panel hidden space-y-3"></div>
+      <div id="tabRefs" class="tab-panel hidden space-y-2"></div>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="bg-white border-2 theme-border rounded-2xl p-3.5 shadow-sm flex flex-col items-center text-center gap-2.5">
+      <div class="w-[156px] h-[156px] rounded-2xl overflow-hidden border-[3px] theme-soft-bg shadow-sm" style="border-color: var(--primary);" aria-label="Geleneksel keşan giyen Karadenizli kadın anlatıcı">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
+          <defs>
+            <linearGradient id="kesanBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#bbf7d0"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#kesanBg)"/>
+          <path d="M0 155 Q55 110 110 140 T200 130 L200 200 L0 200 Z" fill="#166534" opacity="0.28"/>
+          <path d="M35 200 C35 150, 165 150, 165 200 Z" fill="#1e293b"/>
+          <path d="M52 95 C52 38, 148 38, 148 95 C148 145, 165 162, 160 198 L40 198 C35 162, 52 145, 52 95 Z" fill="#7f1d1d"/>
+          <path d="M56 76 Q100 58 144 76" stroke="#fef3c7" stroke-width="5" fill="none"/>
+          <path d="M54 88 Q100 70 146 88" stroke="#111827" stroke-width="4" fill="none"/>
+          <path d="M56 64 Q100 48 144 64" stroke="#166534" stroke-width="4" fill="none"/>
+          <path d="M50 152 L150 152" stroke="#fef3c7" stroke-width="5"/>
+          <path d="M46 164 L154 164" stroke="#111827" stroke-width="4"/>
+          <path d="M43 176 L157 176" stroke="#eab308" stroke-width="3"/>
+          <ellipse cx="100" cy="108" rx="30" ry="36" fill="#f1c27d"/>
+          <path d="M72 95 Q100 74 128 95" fill="#451a03" opacity="0.75"/>
+          <path d="M80 100 Q88 96 95 99" stroke="#3f2a1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M105 99 Q112 96 120 100" stroke="#3f2a1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="88" cy="107" r="3" fill="#1e293b"/>
+          <circle cx="112" cy="107" r="3" fill="#1e293b"/>
+          <circle cx="82" cy="118" r="5" fill="#e11d48" opacity="0.16"/>
+          <circle cx="118" cy="118" r="5" fill="#e11d48" opacity="0.16"/>
+          <path d="M90 124 Q100 132 110 124" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="91" y="140" width="18" height="14" fill="#e0ac69"/>
+        </svg>
+      </div>
+
+      <div>
+        <h2 id="narratorTitle" class="text-sm font-extrabold text-slate-900">Keşanlı Anlatıcı / Storyteller in Keşan</h2>
+        <p id="narratorRole" class="text-[11px] text-slate-500 font-medium mt-0.5">Geleneksel Doğu Karadeniz anlatısı / Traditional narration</p>
+      </div>
+
+      <button
+        id="listenBtn"
+        type="button"
+        onclick="toggleSpeak('story')"
+        class="w-full theme-primary-bg hover:opacity-95 active:scale-[0.99] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition cursor-pointer"
+      >
+        🔊 Hikâyeyi Dinle
+      </button>
+
+      <button
+        id="musicBtn"
+        type="button"
+        onclick="toggleSpeak('blessing')"
+        class="w-full theme-accent-bg hover:opacity-95 active:scale-[0.99] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition cursor-pointer"
+      >
+        🎉 Yeni Yıl Dileğini Dinle
+      </button>
+
+      <p id="aiNote" class="w-full text-[10px] leading-snug text-slate-600 bg-slate-100 rounded-lg px-2 py-1.5 border border-slate-200">
+        Seslendirme tarayıcı ses senteziyle üretilir; yerel konuşmacı kaydı değildir.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    const MINI_SERENDER_SVG = `
+      <svg class="serender-mini" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Serender">
+        <polygon points="10,38 50,14 90,38" fill="#5c4033"/>
+        <rect x="20" y="38" width="60" height="32" rx="2" fill="#8b5a2b"/>
+        <line x1="20" y1="48" x2="80" y2="48" stroke="#6f4518" stroke-width="1.5"/>
+        <line x1="20" y1="59" x2="80" y2="59" stroke="#6f4518" stroke-width="1.5"/>
+        <rect x="44" y="48" width="12" height="22" fill="#4a2e19"/>
+        <ellipse cx="26" cy="41" rx="3" ry="7" fill="#eab308"/>
+        <ellipse cx="33" cy="41" rx="3" ry="7" fill="#facc15"/>
+        <ellipse cx="67" cy="41" rx="3" ry="7" fill="#facc15"/>
+        <ellipse cx="74" cy="41" rx="3" ry="7" fill="#eab308"/>
+        <ellipse cx="27" cy="72" rx="7" ry="2.5" fill="#475569"/>
+        <ellipse cx="73" cy="72" rx="7" ry="2.5" fill="#475569"/>
+        <rect x="24" y="74" width="6" height="16" fill="#5c4033"/>
+        <rect x="70" y="74" width="6" height="16" fill="#5c4033"/>
+      </svg>
+    `;
+
+    const KEBIR_KEMENCHE_SVG = `
+      <svg class="motif-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karadeniz Kemençesi">
+        <rect x="37" y="8" width="6" height="24" rx="2" fill="#451a03"/>
+        <circle cx="35" cy="13" r="2.2" fill="#d97706"/>
+        <circle cx="45" cy="13" r="2.2" fill="#d97706"/>
+        <circle cx="35" cy="21" r="2.2" fill="#d97706"/>
+        <circle cx="45" cy="21" r="2.2" fill="#d97706"/>
+        <path d="M27 32 C24 44, 23 60, 31 70 L49 70 C57 60, 56 44, 53 32 Z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+        <ellipse cx="40" cy="52" rx="6" ry="8" fill="#451a03"/>
+        <line x1="37" y1="22" x2="37" y2="68" stroke="#fef3c7" stroke-width="1"/>
+        <line x1="40" y1="22" x2="40" y2="68" stroke="#fef3c7" stroke-width="1"/>
+        <line x1="43" y1="22" x2="43" y2="68" stroke="#fef3c7" stroke-width="1"/>
+        <line x1="16" y1="58" x2="64" y2="42" stroke="#eab308" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    const TULUM_SVG = `
+      <svg class="motif-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Karadeniz Tulumu">
+        <path d="M22 44 C20 26, 46 20, 56 34 C64 46, 54 66, 36 66 C24 66, 22 54, 22 44 Z" fill="#a16207" stroke="#451a03" stroke-width="2"/>
+        <rect x="49" y="22" width="6" height="15" rx="2" transform="rotate(24 52 29)" fill="#451a03"/>
+        <path d="M53 23 L60 14" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+        <rect x="20" y="54" width="6" height="16" rx="2" transform="rotate(-22 23 62)" fill="#451a03"/>
+        <circle cx="20" cy="70" r="3" fill="#eab308"/>
+      </svg>
+    `;
+
+    const KONCOLOS_MASK_SVG = `
+      <svg class="motif-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Koncolos / Momoyer Maskesi">
+        <path d="M22 18 L28 30 L34 18 L40 30 L46 18 L52 30 L58 18" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="46" rx="18" ry="22" fill="#f5d0a9" stroke="#7c2d12" stroke-width="2"/>
+        <circle cx="33" cy="42" r="3.2" fill="#1e293b"/>
+        <circle cx="47" cy="42" r="3.2" fill="#1e293b"/>
+        <path d="M31 54 Q40 61 49 54" stroke="#991b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M24 50 L20 62 M28 53 L25 65 M52 53 L55 65 M56 50 L60 62" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `;
+
+    const STOPS = [
+      {
+        id: "rize",
+        hasSerender: true,
+        theme: { primary: "#14532d", soft: "#dcfce7", accent: "#ea580c" },
+        tr: {
+          name: "1. Rize",
+          trad: "Kalandar (Rumi Takvim: 13–14 Ocak)",
+          story: "Rize'de eski yılbaşı geleneği olan <strong>Kalandar</strong>'da akşamları komşular arasında sıcak bir dayanışma yaşanır. Evin ahşap ve taş mimarili serenderlerinde kış boyu kuru saklanan <strong>mısır, patates, fındık ve fasulyeler</strong> sofraların temelini oluşturur. Çocuklar ve gençler akşam kapılara torba bırakarak iyi dileklerde bulunur.",
+          contextTitle: "Bilgi Notu:",
+          serender: "<strong>Serender:</strong> Yerden yüksek ahşap ayakları, kemirgen önleyici yuvarlak taş/ahşap <strong>teker</strong> başlıkları ve saçak altına asılı mısırlarıyla Rize'nin geleneksel kışlık erzak ambarıdır.",
+          belief: "<strong>Halk İnanışı Notu:</strong> Yılın ilk sabahı eve ilk giren kişinin (<strong>'ayak'</strong>) uğur ve bereket getireceğine inanılır. Bu bilimsel bir gerçek değil, tarihsel bir halk inanışıdır.",
+          blessing: "Yeni yılınız sağlık, bereket ve huzur getirsin; evinizden aş, ocağınızdan ateş, sofranızdan mısır ekmeği ve muhabbet eksik olmasın!",
+          items: [
+            { emoji: "🌽", label: "Mısır & Mısır Ekmeği" },
+            { emoji: "🥔", label: "Patates" },
+            { emoji: "🌰", label: "Fındık & Ceviz" },
+            { emoji: "🍎", label: "Elma" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemençe" }
+          ],
+          question: "Rize'de mısır, fındık ve patatesin kış boyu kuru saklandığı yerden yüksek geleneksel yapıya ne ad verilir?",
+          options: ["Serender", "Değirmen", "Kule"],
+          answer: 0,
+          refs: [
+            { text: "T.C. Kültür ve Turizm Bakanlığı (Araştırma ve Eğitim Genel Müdürlüğü) – Somut Olmayan Kültürel Miras Ulusal Envanteri", url: "https://aregem.ktb.gov.tr/" },
+            { text: "UNESCO (2003) – Somut Olmayan Kültürel Mirasın Korunması Sözleşmesi", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Doğu Karadeniz Kırsal Mimarisi (Serender) ve Kış Dönemi Halk Takvimi Araştırmaları", url: "https://dergipark.org.tr/tr/search?q=serender+kalandar" }
+          ]
+        },
+        en: {
+          name: "1. Rize",
+          trad: "Kalandar (Rumi Calendar: Jan 13–14)",
+          story: "In Rize, <strong>Kalandar</strong> brings warm neighborhood solidarity in the evenings. <strong>Corn, potatoes, hazelnuts, and beans</strong> stored dry throughout winter inside traditional raised wooden granaries (<strong>serender</strong>) form the heart of the table.",
+          contextTitle: "Context Note:",
+          serender: "<strong>Serender:</strong> A raised wooden granary with anti-rodent circular stone/wood wheels (<strong>'teker'</strong>) and hanging corn cobs that protects winter supplies from moisture.",
+          belief: "<strong>Folk Belief Note:</strong> The first person to enter a house on New Year's morning (<strong>'ayak'</strong>) is believed to bring luck and abundance. This is a cultural belief, not a scientific fact.",
+          blessing: "May the new year bring health, abundance, and peace; may your hearth stay warm and your table never lack cornbread!",
+          items: [
+            { emoji: "🌽", label: "Corn & Cornbread" },
+            { emoji: "🥔", label: "Potatoes" },
+            { emoji: "🌰", label: "Hazelnuts & Walnuts" },
+            { emoji: "🍎", label: "Apple" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemenche" }
+          ],
+          question: "What is the traditional raised wooden granary in Rize called?",
+          options: ["Serender", "Mill", "Tower"],
+          answer: 0,
+          refs: [
+            { text: "Republic of Türkiye Ministry of Culture and Tourism – National Inventory of Intangible Cultural Heritage", url: "https://aregem.ktb.gov.tr/" },
+            { text: "UNESCO (2003) – Convention for the Safeguarding of the Intangible Cultural Heritage", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Eastern Black Sea Rural Architecture (Serender) and Folk Calendar Studies", url: "https://dergipark.org.tr/tr/search?q=serender+kalandar" }
+          ]
+        }
+      },
+      {
+        id: "cayeli",
+        hasSerender: false,
+        theme: { primary: "#c2410c", soft: "#ffedd5", accent: "#15803d" },
+        tr: {
+          name: "2. Çayeli",
+          trad: "Kalandar / Komşuluk Gecesi (13–14 Ocak)",
+          story: "Çayeli'nde <strong>Kalandar akşamları</strong> komşu evlerin ziyaret edildiği, büyüklerin hayır dualarının alındığı ve evdeki kışlık ikramların paylaşıldığı bir gecedir. Yerel anlatılarda maskeli/kostümlü <strong>Koncolos</strong> figürleri de yer bulur; kapıya bırakılan torbalara elma, ceviz, fındık ve mısır konur.",
+          contextTitle: "Akşam Geleneği:",
+          serender: "Soba başında anlatılan eski hikâyeler, <strong>Koncolos</strong>/maskeli şakalaşmalar ve paylaşılan kışlık ikramlar kuşaklar arası kültür aktarımını canlı tutar.",
+          belief: "<strong>Halk İnanışı Notu:</strong> Bazı yerel anlatılarda yılın ilk sabahı eve ilk giren ziyaretçinin (<strong>'ayak'</strong>) uğuruna inanılır; bazı ailelerde ise bereket beklentisiyle eve veya ahıra güçlü bir <strong>öküzün</strong> getirilmesi anlatılır. Bu bilimsel bir gerçek değil, tarihsel bir halk inanışıdır.",
+          blessing: "Evinize bereket, işlerinize kolaylık, sofranıza bolluk dolsun; yeni yılınız kutlu olsun!",
+          items: [
+            { svg: KONCOLOS_MASK_SVG, label: "Koncolos Maskesi" },
+            { emoji: "🐂", label: "Öküz / Ayak İnanışı" },
+            { emoji: "🍎", label: "Elma" },
+            { emoji: "🥔", label: "Haşlanmış Patates" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemençe & Horon" }
+          ],
+          question: "Çayeli'nde bazı yerel anlatılarda yılın ilk sabahı eve ilk giren kişi ('ayak') veya öküz inanışı neyi simgeler?",
+          options: ["Bereket ve uğur beklentisini", "Hava sıcaklığını", "Çay hasat tarihini"],
+          answer: 0,
+          refs: [
+            { text: "T.C. Kültür ve Turizm Bakanlığı – Türkiye Halk Kültürü Araştırmaları", url: "https://aregem.ktb.gov.tr/" },
+            { text: "DergiPark – Türk Halk Kültüründe Yılbaşı ve Geçiş Ritüelleri Literatürü", url: "https://dergipark.org.tr/tr/search?q=kalandar+rize" },
+            { text: "Rize İl Kültür ve Turizm Müdürlüğü – Yerel Kültür ve Sözlü Tarih", url: "https://rize.ktb.gov.tr/" }
+          ]
+        },
+        en: {
+          name: "2. Çayeli",
+          trad: "Kalandar / Solidarity Night (Jan 13–14)",
+          story: "In Çayeli, <strong>Kalandar evenings</strong> focus on visiting neighbors, receiving elders' blessings, and sharing apples, walnuts, hazelnuts, and corn placed in bags left at doorways, alongside local <strong>Koncolos</strong> mask motifs.",
+          contextTitle: "Evening Tradition:",
+          serender: "Stories told around the stove, <strong>Koncolos</strong> playfulness, and shared winter treats keep intergenerational heritage alive.",
+          belief: "<strong>Folk Belief Note:</strong> Some local accounts describe the first visitor (<strong>'ayak'</strong>) or bringing an <strong>ox</strong> into the house/barn as a symbol of abundance. It is strictly presented as a folk belief rather than a scientific fact.",
+          blessing: "May abundance fill your home and peace fill your table; happy new year!",
+          items: [
+            { svg: KONCOLOS_MASK_SVG, label: "Koncolos Mask" },
+            { emoji: "🐂", label: "Ox / First Visitor Belief" },
+            { emoji: "🍎", label: "Apple" },
+            { emoji: "🥔", label: "Boiled Potatoes" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemenche & Horon" }
+          ],
+          question: "What does the 'ayak' (first visitor) or ox folk belief symbolize in Çayeli?",
+          options: ["Abundance and good fortune", "Weather forecast", "Tea harvest date"],
+          answer: 0,
+          refs: [
+            { text: "Republic of Türkiye Ministry of Culture and Tourism – Folk Culture Research", url: "https://aregem.ktb.gov.tr/" },
+            { text: "DergiPark – Turkish Folklore Literature on Winter Transition Rituals", url: "https://dergipark.org.tr/tr/search?q=kalandar+rize" },
+            { text: "Rize Provincial Directorate of Culture and Tourism", url: "https://rize.ktb.gov.tr/" }
+          ]
+        }
+      },
+      {
+        id: "pazar",
+        hasSerender: false,
+        theme: { primary: "#0369a1", soft: "#e0f2fe", accent: "#d97706" },
+        tr: {
+          name: "3. Pazar",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "Pazar'da Laz kültür çevresinin geleneksel yeni yıl kutlaması yazılı kaynaklarda <strong>3Anağani, N3anağani ve Tzanaağne</strong> biçimlerinde geçer. Söyleyişte ise <strong>İsmail Bucaklışi</strong> ve <strong>Lazuri Enstitüsü</strong> kaynaklarına uygun biçimde <strong>Tsana Aghani</strong> olarak telaffuz edilir. Akşam ev ziyaretleri yapılır ve <strong>tulum ezgileriyle</strong> neşe paylaşılır.",
+          contextTitle: "Dilsel Not:",
+          serender: "Yazılı kaynaklardaki <strong>3Anağani / N3anağani / Tzanaağne</strong> varyantları korunurken, Türkçe seslendirmede <strong>İsmail Bucaklışi / Lazuri Enstitüsü</strong> referansıyla <strong>'Tsana Aghani'</strong> okunuşu kullanılır.",
+          belief: "<strong>Halk İnanışı Notu:</strong> Ev ziyaretlerinde söylenen iyi dileklerin tüm yıl evin bereketini koruyacağına inanılır.",
+          blessing: "Tsana Aghani! Yeni yılınız sağlık, barış ve bolluk getirsin; muhabbetiniz daim olsun!",
+          items: [
+            { svg: TULUM_SVG, label: "Tulum" },
+            { emoji: "🎃", label: "Kabak Yemekleri" },
+            { emoji: "🌽", label: "Mısır Ekmeği" },
+            { emoji: "🌰", label: "Fındık" },
+            { emoji: "🍎", label: "Kış Meyveleri" }
+          ],
+          question: "Pazar, Ardeşen ve Fındıklı'daki geleneksel Laz yeni yıl adı yazılı kaynaklarda nasıl yer alır?",
+          options: ["3Anağani / N3anağani / Tzanaağne", "Hıdırellez", "Nevruz"],
+          answer: 0,
+          refs: [
+            { text: "Laz Enstitüsü (Lazuri Enstitüsü / İsmail Bucaklışi) – Lazca Sözlü ve Yazılı Kültür Kayıtları", url: "https://www.lazenstitu.com/" },
+            { text: "UNESCO (2003) – Yaşayan Diller ve Somut Olmayan Kültürel Mirasın Korunması Çerçevesi", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Doğu Karadeniz Laz Kültür Çevresi ve Yeni Yıl Gelenekleri Araştırmaları", url: "https://dergipark.org.tr/tr/search?q=laz+k%C3%BClt%C3%BCr%C3%BC" }
+          ]
+        },
+        en: {
+          name: "3. Pazar",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "In Pazar, the traditional Laz New Year appears in written sources as <strong>3Anağani, N3anağani, and Tzanaağne</strong>, pronounced <strong>Tsana Aghani</strong> following <strong>İsmail Bucaklışi</strong> and <strong>Lazuri Institute</strong> references. Families exchange visits accompanied by <strong>tulum melodies</strong>.",
+          contextTitle: "Linguistic Note:",
+          serender: "Original scholarly spellings (<strong>3Anağani / N3anağani / Tzanaağne</strong>) are preserved in text while pronunciation follows <strong>'Tsana Aghani'</strong>.",
+          belief: "<strong>Folk Belief Note:</strong> Good wishes exchanged during visits are traditionally believed to bring abundance throughout the year.",
+          blessing: "Tsana Aghani! May the new year bring health, peace, and abundance!",
+          items: [
+            { svg: TULUM_SVG, label: "Tulum (Bagpipe)" },
+            { emoji: "🎃", label: "Pumpkin Dishes" },
+            { emoji: "🌽", label: "Cornbread" },
+            { emoji: "🌰", label: "Hazelnuts" },
+            { emoji: "🍎", label: "Winter Fruits" }
+          ],
+          question: "How does the Laz New Year appear in scholarly written sources?",
+          options: ["3Anağani / N3anağani / Tzanaağne", "Hıdırellez", "Nowruz"],
+          answer: 0,
+          refs: [
+            { text: "Laz Institute (İsmail Bucaklışi) – Laz Language and Culture Records", url: "https://www.lazenstitu.com/" },
+            { text: "UNESCO (2003) – Intangible Cultural Heritage and Living Languages Framework", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Eastern Black Sea Laz Cultural Heritage Studies", url: "https://dergipark.org.tr/tr/search?q=laz+k%C3%BClt%C3%BCr%C3%BC" }
+          ]
+        }
+      },
+      {
+        id: "hemsin",
+        hasSerender: true,
+        theme: { primary: "#881337", soft: "#ffe4e6", accent: "#166534" },
+        tr: {
+          name: "4. Hemşin & Çamlıhemşin",
+          trad: "Kalandar & Güncel Çamlıhemşin Panayırı",
+          story: "Hemşin ve Çamlıhemşin vadilerinde tarihsel olarak kış akşamları soba başında toplanılır, <strong>tulum</strong> eşliğinde horon oynanır ve büyüklerden eski hikâyeler dinlenirdi. Son yıllarda <strong>Çamlıhemşin'de</strong> düzenlenen kış panayırı ise güncel bir kültür buluşmasıdır.",
+          contextTitle: "Tarihsel / Güncel Ayrımı:",
+          serender: "<strong>Çamlıhemşin'de</strong> düzenlenen güncel kış panayırı, tarihsel köy içi Kalandar geleneklerinden ayrı olarak değerlendirilmelidir. <strong>Serenderler</strong> ise vadi köylerinde kışlık erzakın güvenle saklandığı yapılardır.",
+          belief: "<strong>Kültürel Not:</strong> Doğrulanmamış hiçbir mani veya ritüel tarihsel gerçek gibi sunulmaz.",
+          blessing: "Yaylanız şen, sofranız bereketli, yeni yılınız huzurlu olsun!",
+          items: [
+            { emoji: "🎪", label: "Çamlıhemşin Panayırı" },
+            { svg: TULUM_SVG, label: "Tulum" },
+            { emoji: "🌽", label: "Mısır & Muhlama" },
+            { emoji: "🥔", label: "Patates" },
+            { emoji: "🧣", label: "Hemşin Dokumaları" }
+          ],
+          question: "Son yıllarda Çamlıhemşin'de düzenlenen kış panayırı nasıl değerlendirilmelidir?",
+          options: ["Güncel şenlik olarak tarihsel gelenekten ayrı", "Antik bir ritüel olarak", "Sadece yaz festivali olarak"],
+          answer: 0,
+          refs: [
+            { text: "T.C. Kültür ve Turizm Bakanlığı – Doğu Karadeniz Halk Müziği ve Tulum Geleneği Araştırmaları", url: "https://aregem.ktb.gov.tr/" },
+            { text: "Rize İl Kültür ve Turizm Müdürlüğü – Çamlıhemşin ve Yayla Kültürü", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Hemşin Kültürü, Yayla Yaşamı ve Tulum Müziği Üzerine Akademik Çalışmalar", url: "https://dergipark.org.tr/tr/search?q=hem%C5%9Fin+tulum" }
+          ]
+        },
+        en: {
+          name: "4. Hemşin & Çamlıhemşin",
+          trad: "Kalandar & Modern Çamlıhemşin Fair",
+          story: "Historically, villagers gathered around the stove with <strong>tulum</strong> music and storytelling. In recent years, the modern winter fair held in <strong>Çamlıhemşin</strong> represents a contemporary cultural gathering.",
+          contextTitle: "Historical vs. Modern:",
+          serender: "The modern winter fair in <strong>Çamlıhemşin</strong> is clearly distinguished from historical village Kalandar customs. Raised <strong>serenders</strong> protect winter food supplies in valley villages.",
+          belief: "<strong>Cultural Note:</strong> Unverified rhymes or rituals are never presented as historical facts.",
+          blessing: "May your highlands be joyful, your table abundant, and your new year peaceful!",
+          items: [
+            { emoji: "🎪", label: "Çamlıhemşin Fair" },
+            { svg: TULUM_SVG, label: "Tulum" },
+            { emoji: "🌽", label: "Corn & Muhlama" },
+            { emoji: "🥔", label: "Potatoes" },
+            { emoji: "🧣", label: "Hemşin Textiles" }
+          ],
+          question: "How should the recent winter fair in Çamlıhemşin be classified?",
+          options: ["As a modern event distinct from historical customs", "As an ancient ritual", "As a summer festival"],
+          answer: 0,
+          refs: [
+            { text: "Ministry of Culture and Tourism – Eastern Black Sea Tulum Tradition Studies", url: "https://aregem.ktb.gov.tr/" },
+            { text: "Rize Provincial Directorate of Culture and Tourism – Çamlıhemşin", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Academic Studies on Hemşin Heritage and Tulum Music", url: "https://dergipark.org.tr/tr/search?q=hem%C5%9Fin+tulum" }
+          ]
+        }
+      },
+      {
+        id: "ardesen",
+        hasSerender: false,
+        theme: { primary: "#1e3a8a", soft: "#dbeafe", accent: "#d97706" },
+        tr: {
+          name: "5. Ardeşen",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "Ardeşen'de <strong>Tsana Aghani</strong> (yazılı kaynaklarda <strong>3Anağani / N3anağani / Tzanaağne</strong>), gençlerin ve çocukların mahalle içinde dayanışma içinde ev ziyaretleri yaptığı, ikramların paylaşıldığı canlı bir yeni yıl geleneğidir.",
+          contextTitle: "Dayanışma Notu:",
+          serender: "Komşular arası paylaşım, köy ve mahalle bağlarını güçlendirir. Türkçe seslendirmede <strong>İsmail Bucaklışi / Lazuri Enstitüsü</strong> referansıyla <strong>'Tsana Aghani'</strong> okunuşu kullanılır.",
+          belief: "<strong>Halk İnanışı Notu:</strong> Evde paylaşılan yiyeceklerin o yıl bereketi artıracağına dair geleneksel bir inanış vardır.",
+          blessing: "Tsana Aghani! Komşuluğumuz baki, sofralarımız bereketli, yeni yılımız kutlu olsun!",
+          items: [
+            { svg: TULUM_SVG, label: "Tulum" },
+            { emoji: "🥔", label: "Patates" },
+            { emoji: "🌽", label: "Mısır" },
+            { emoji: "🌰", label: "Ceviz & Fındık" },
+            { emoji: "🍎", label: "Elma" }
+          ],
+          question: "Ardeşen'deki Tsana Aghani geleneğinde öne çıkan toplumsal değer hangisidir?",
+          options: ["Mahalle içi dayanışma ve paylaşım", "Tek başına kalmak", "Sadece alışveriş yapmak"],
+          answer: 0,
+          refs: [
+            { text: "Laz Enstitüsü (İsmail Bucaklışi) – Lazca Yeni Yıl Kayıtları", url: "https://www.lazenstitu.com/" },
+            { text: "Rize İl Kültür ve Turizm Müdürlüğü – İl Kültür Envanteri", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Doğu Karadeniz Sözlü Kültür Derlemeleri", url: "https://dergipark.org.tr/tr/search?q=kalandar+arde%C5%9Fen" }
+          ]
+        },
+        en: {
+          name: "5. Ardeşen",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "In Ardeşen, <strong>Tsana Aghani</strong> (written as <strong>3Anağani / N3anağani / Tzanaağne</strong>) highlights neighborhood solidarity, where youth and children visit homes and share seasonal treats.",
+          contextTitle: "Solidarity Note:",
+          serender: "Sharing treats strengthens community bonds. Audio uses <strong>'Tsana Aghani'</strong> per <strong>İsmail Bucaklışi / Lazuri Institute</strong> references.",
+          belief: "<strong>Folk Belief Note:</strong> Sharing food is traditionally believed to multiply abundance during the coming year.",
+          blessing: "Tsana Aghani! May our neighborhood bonds stay strong and our tables abundant!",
+          items: [
+            { svg: TULUM_SVG, label: "Tulum" },
+            { emoji: "🥔", label: "Potatoes" },
+            { emoji: "🌽", label: "Corn" },
+            { emoji: "🌰", label: "Walnuts & Hazelnuts" },
+            { emoji: "🍎", label: "Apples" }
+          ],
+          question: "What social value stands out in Ardeşen's Tsana Aghani tradition?",
+          options: ["Neighborhood solidarity and sharing", "Staying alone", "Shopping only"],
+          answer: 0,
+          refs: [
+            { text: "Laz Institute (İsmail Bucaklışi) – Records", url: "https://www.lazenstitu.com/" },
+            { text: "Rize Provincial Directorate of Culture and Tourism – Cultural Inventory", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Eastern Black Sea Oral Heritage Compilations", url: "https://dergipark.org.tr/tr/search?q=kalandar+arde%C5%9Fen" }
+          ]
+        }
+      },
+      {
+        id: "findikli",
+        hasSerender: false,
+        theme: { primary: "#92400e", soft: "#fef3c7", accent: "#047857" },
+        tr: {
+          name: "6. Fındıklı",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "Fındıklı'da <strong>Tsana Aghani</strong> (yazılı kaynaklarda <strong>3Anağani / N3anağani / Tzanaağne</strong>), fındık ve mısır hasadının ardından doğaya şükretme, büyüklerin hayır duasını alma ve komşularla kışlık yiyecekleri paylaşma geleneğidir.",
+          contextTitle: "Kültürel Aktarım:",
+          serender: "Büyüklerin söylediği iyi dilekler genç kuşaklara aktarılır. Türkçe seslendirmede <strong>İsmail Bucaklışi / Lazuri Enstitüsü</strong> referansıyla <strong>'Tsana Aghani'</strong> okunuşu kullanılır.",
+          belief: "<strong>Halk İnanışı Notu:</strong> İyi niyet ve hayır duasıyla başlayan yılın huzurlu geçeceğine inanılır.",
+          blessing: "Tsana Aghani! Emeğiniz bereketli, büyüklerimizin duası üzerinizde olsun!",
+          items: [
+            { emoji: "🌰", label: "Fındık" },
+            { emoji: "🌽", label: "Mısır Ekmeği" },
+            { emoji: "🎃", label: "Kabak" },
+            { emoji: "🍎", label: "Elma" },
+            { svg: TULUM_SVG, label: "Tulum" }
+          ],
+          question: "Fındıklı'da Tsana Aghani geleneği hangi hasat ve değerlerle ilişkilidir?",
+          options: ["Fındık/mısır hasadı ve büyüklerin hayır duası", "Sanayi fuarı", "Yaz tatili"],
+          answer: 0,
+          refs: [
+            { text: "Laz Enstitüsü (İsmail Bucaklışi) – Lazca ve Kültür Kaynakları", url: "https://www.lazenstitu.com/" },
+            { text: "Rize İl Kültür ve Turizm Müdürlüğü – Somut Olmayan Kültürel Miras", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Fındıklı Yerel Kültür ve Sözlü Tarih Araştırmaları", url: "https://dergipark.org.tr/tr/search?q=f%C4%B1nd%C4%B1kl%C4%B1+k%C3%BClt%C3%BCr" }
+          ]
+        },
+        en: {
+          name: "6. Fındıklı",
+          trad: "3Anağani / N3anağani / Tzanaağne (Tsana Aghani)",
+          story: "In Fındıklı, <strong>Tsana Aghani</strong> (written as <strong>3Anağani / N3anağani / Tzanaağne</strong>) connects the hazelnut and corn harvests with gratitude, elders' blessings, and sharing winter foods.",
+          contextTitle: "Cultural Transmission:",
+          serender: "Elders' wishes are passed down to younger generations. Audio uses <strong>'Tsana Aghani'</strong> per <strong>İsmail Bucaklışi / Lazuri Institute</strong> references.",
+          belief: "<strong>Folk Belief Note:</strong> Starting the year with blessings is believed to bring peace.",
+          blessing: "Tsana Aghani! May your labor be fruitful and elders' blessings be with you!",
+          items: [
+            { emoji: "🌰", label: "Hazelnuts" },
+            { emoji: "🌽", label: "Cornbread" },
+            { emoji: "🎃", label: "Pumpkin" },
+            { emoji: "🍎", label: "Apples" },
+            { svg: TULUM_SVG, label: "Tulum" }
+          ],
+          question: "Which values are linked to Tsana Aghani in Fındıklı?",
+          options: ["Hazelnut/corn harvest and elders' blessings", "Industrial fairs", "Summer holidays"],
+          answer: 0,
+          refs: [
+            { text: "Laz Institute (İsmail Bucaklışi) – References", url: "https://www.lazenstitu.com/" },
+            { text: "Rize Provincial Directorate of Culture and Tourism – Regional Intangible Heritage", url: "https://rize.ktb.gov.tr/" },
+            { text: "DergiPark – Fındıklı Local Heritage Research", url: "https://dergipark.org.tr/tr/search?q=f%C4%B1nd%C4%B1kl%C4%B1+k%C3%BClt%C3%BCr" }
+          ]
+        }
+      },
+      {
+        id: "trabzon",
+        hasSerender: false,
+        theme: { primary: "#701a75", soft: "#fae8ff", accent: "#0284c7" },
+        tr: {
+          name: "7. Trabzon",
+          trad: "Kalandar (13–14 Ocak Gecesi)",
+          story: "Trabzon'da <strong>Kalandar gecesi</strong>; kapılara torba veya çorap atma, komşuların ikram doldurması ve <strong>Koncolos / Momoyer / Karakancalos</strong> maskeli-kostümlü seyirlik oyunlarla tanınır. <strong>Kemençe</strong> eşliğinde horon oynanır.",
+          contextTitle: "Seyirlik Oyunlar:",
+          serender: "<strong>Koncolos / Momoyer / Karakancalos</strong> oyunları Doğu Karadeniz'in canlı halk tiyatrosu geleneğini yansıtır.",
+          belief: "<strong>Halk İnanışı Notu:</strong> Kapıya bırakılan torbanın dolu dönmesi o yıl bereketin simgesi sayılır.",
+          blessing: "Kalandar geceniz kutlu, eviniz şen, sofranız bereketli olsun!",
+          items: [
+            { svg: KONCOLOS_MASK_SVG, label: "Koncolos / Momoyer" },
+            { emoji: "🧦", label: "Çorap / Torba Atma" },
+            { emoji: "🌽", label: "Kuymak & Mısır" },
+            { emoji: "🌰", label: "Ceviz & Fındık" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemençe & Horon" }
+          ],
+          question: "Trabzon Kalandar gecesinde sergilenen geleneksel seyirlik oyunlara ne ad verilir?",
+          options: ["Koncolos / Momoyer / Karakancalos", "Gölge oyunu", "Pantomim"],
+          answer: 0,
+          refs: [
+            { text: "T.C. Kültür ve Turizm Bakanlığı – Trabzon Kalandar Geleneği Envanter Kayıtları", url: "https://aregem.ktb.gov.tr/" },
+            { text: "UNESCO (2003) – Geleneksel Gösteri Sanatları ve Halk Tiyatrosu Çerçevesi", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Trabzon Yöresinde Kalandar ve Momoyer Seyirlik Oyunları", url: "https://dergipark.org.tr/tr/search?q=kalandar+momoyer+trabzon" }
+          ]
+        },
+        en: {
+          name: "7. Trabzon",
+          trad: "Kalandar (Jan 13–14 Night)",
+          story: "In Trabzon, <strong>Kalandar night</strong> is known for tossing bags or socks at doorways, receiving seasonal treats, and performing traditional <strong>Koncolos / Momoyer / Karakancalos</strong> plays with <strong>kemenche</strong> and horon.",
+          contextTitle: "Folk Theater:",
+          serender: "<strong>Koncolos / Momoyer / Karakancalos</strong> plays represent living Eastern Black Sea folk theater.",
+          belief: "<strong>Folk Belief Note:</strong> A full bag returned at the door symbolizes abundance for the year ahead.",
+          blessing: "Happy Kalandar! May your home be joyful and your table abundant!",
+          items: [
+            { svg: KONCOLOS_MASK_SVG, label: "Koncolos / Momoyer" },
+            { emoji: "🧦", label: "Bag / Sock Tossing" },
+            { emoji: "🌽", label: "Kuymak & Corn" },
+            { emoji: "🌰", label: "Walnuts & Hazelnuts" },
+            { svg: KEBIR_KEMENCHE_SVG, label: "Kemenche & Horon" }
+          ],
+          question: "What are the traditional folk theater plays performed on Trabzon Kalandar night called?",
+          options: ["Koncolos / Momoyer / Karakancalos", "Shadow play", "Pantomime"],
+          answer: 0,
+          refs: [
+            { text: "Ministry of Culture and Tourism – Trabzon Kalandar National Inventory", url: "https://aregem.ktb.gov.tr/" },
+            { text: "UNESCO (2003) – Performing Arts and Folk Theater Framework", url: "https://ich.unesco.org/" },
+            { text: "DergiPark – Momoyer Folk Plays in Trabzon", url: "https://dergipark.org.tr/tr/search?q=kalandar+momoyer+trabzon" }
+          ]
+        }
+      }
+    ];
+
+    let currentIdx = 0;
+    let lang = "tr";
+    let activeSpeech = null;
+    let completed = JSON.parse(localStorage.getItem("obmr_completed") || "[]");
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.style.setProperty("--primary", theme.primary);
+      document.documentElement.style.setProperty("--soft", theme.soft);
+      document.documentElement.style.setProperty("--accent", theme.accent);
+    }
+
+    function setLang(newLang) {
+      stopSpeech();
+      lang = newLang;
+      const trBtn = document.getElementById("langTrBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (lang === "tr") {
+        trBtn.className = "px-3.5 py-1 rounded-full text-xs font-bold transition-all bg-white text-slate-900 shadow-sm cursor-pointer";
+        enBtn.className = "px-3.5 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/15 cursor-pointer";
+      } else {
+        enBtn.className = "px-3.5 py-1 rounded-full text-xs font-bold transition-all bg-white text-slate-900 shadow-sm cursor-pointer";
+        trBtn.className = "px-3.5 py-1 rounded-full text-xs font-bold transition-all text-white hover:bg-white/15 cursor-pointer";
+      }
+      renderAll();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("stopsNav");
+      nav.innerHTML = "";
+      STOPS.forEach((s, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = i === currentIdx;
+        const isDone = completed.includes(s.id);
+        btn.className =
+          "px-3.5 py-1.5 rounded-full text-xs font-bold border-2 whitespace-nowrap transition cursor-pointer " +
+          (isActive
+            ? "theme-stop-active shadow-sm"
+            : "bg-slate-100 text-slate-700 border-transparent hover:bg-slate-200");
+        btn.textContent = s[lang].name + (isDone ? " ✓" : "");
+        btn.onclick = () => {
+          stopSpeech();
+          currentIdx = i;
+          renderAll();
+        };
+        nav.appendChild(btn);
+      });
+
+      document.getElementById("passportBadge").textContent =
+        (lang === "tr" ? "Kültür Pasaportu: " : "Culture Passport: ") + completed.length + " / 7";
+    }
+
+    function updateAudioButtons() {
+      const lBtn = document.getElementById("listenBtn");
+      const mBtn = document.getElementById("musicBtn");
+      lBtn.textContent = activeSpeech === "story"
+        ? (lang === "tr" ? "⏹ Dinlemeyi Durdur" : "⏹ Stop Listening")
+        : (lang === "tr" ? "🔊 Hikâyeyi Dinle" : "🔊 Listen to Story");
+      mBtn.textContent = activeSpeech === "blessing"
+        ? (lang === "tr" ? "⏹ Dinlemeyi Durdur" : "⏹ Stop Listening")
+        : (lang === "tr" ? "🎉 Yeni Yıl Dileğini Dinle" : "🎉 Listen to New Year Wish");
+    }
+
+    function renderAll() {
+      const stop = STOPS[currentIdx];
+      const d = stop[lang];
+      applyTheme(stop.theme);
+      renderNav();
+
+      document.getElementById("stopName").textContent = d.name;
+      document.getElementById("stopTrad").textContent = d.trad;
+
+      document.getElementById("tabStory").innerHTML = `
+        <p>${d.story}</p>
+        <div class="theme-info-box p-3 rounded-xl flex items-center gap-3 text-xs sm:text-sm text-slate-800">
+          ${stop.hasSerender ? MINI_SERENDER_SVG : ""}
+          <div><strong>${d.contextTitle}</strong> ${d.serender}</div>
+        </div>
+        <div class="bg-orange-50 border-l-4 border-orange-500 p-3 rounded-xl text-xs sm:text-sm text-slate-800">
+          ${d.belief}
+        </div>
+        <div class="bg-gradient-to-br from-amber-50 to-yellow-100 border-2 border-dashed border-amber-500 p-3.5 rounded-xl text-xs sm:text-sm text-amber-950 italic">
+          <strong class="not-italic">${lang === "tr" ? "Yeni Yıl Dileği:" : "New Year Wish:"}</strong><br/>
+          "${d.blessing}"
+        </div>
+      `;
+
+      document.getElementById("tabItems").innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          ${d.items
+            .map(
+              (it) => `
+            <div class="bg-slate-50 border-2 theme-border rounded-2xl p-3.5 flex flex-col items-center justify-center text-center shadow-sm">
+              ${it.svg ? it.svg : `<span class="text-4xl mb-2 block">${it.emoji}</span>`}
+              <span class="text-xs font-bold theme-primary-text leading-tight">${it.label}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+
+      document.getElementById("tabQuiz").innerHTML = `
+        <p class="font-bold text-slate-900 text-sm">${d.question}</p>
+        <div class="space-y-2 mt-2">
+          ${d.options
+            .map(
+              (opt, idx) => `
+            <button
+              type="button"
+              onclick="checkQuiz(${idx}, this)"
+              class="w-full text-left px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium transition cursor-pointer"
+            >
+              ${opt}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+        <p id="quizFeedback" class="text-xs sm:text-sm font-bold pt-1"></p>
+      `;
+
+      document.getElementById("tabRefs").innerHTML = `
+        <ul class="list-disc pl-5 space-y-2.5 text-xs sm:text-sm text-slate-700">
+          ${d.refs
+            .map((r) => {
+              if (typeof r === "string") return `<li>${r}</li>`;
+              return `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer" class="font-semibold theme-primary-text hover:underline inline-flex items-center gap-1">${r.text} <span class="text-[11px] opacity-75">↗</span></a></li>`;
+            })
+            .join("")}
+        </ul>
+      `;
+
+      updateAudioButtons();
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("theme-tab-active"));
+      document.getElementById(tabId).classList.remove("hidden");
+      btn.classList.add("theme-tab-active");
+    }
+
+    function checkQuiz(idx, btn) {
+      const stop = STOPS[currentIdx];
+      const d = stop[lang];
+      const fb = document.getElementById("quizFeedback");
+      if (idx === d.answer) {
+        btn.className = "w-full text-left px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-950 text-xs sm:text-sm font-bold transition cursor-pointer";
+        fb.textContent =
+          lang === "tr"
+            ? "Doğru! Bu durak Kültür Pasaportuna eklendi."
+            : "Correct! Stamp added to your Culture Passport.";
+        fb.className = "text-xs sm:text-sm font-bold pt-1 text-emerald-700";
+        if (!completed.includes(stop.id)) {
+          completed.push(stop.id);
+          localStorage.setItem("obmr_completed", JSON.stringify(completed));
+          renderNav();
+        }
+      } else {
+        btn.className = "w-full text-left px-4 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-950 text-xs sm:text-sm font-medium transition cursor-pointer";
+        fb.textContent = lang === "tr" ? "Tekrar deneyin." : "Try again.";
+        fb.className = "text-xs sm:text-sm font-bold pt-1 text-rose-600";
+      }
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      activeSpeech = null;
+      updateAudioButtons();
+    }
+
+    function toggleSpeak(type) {
+      if (activeSpeech === type) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+      if (!("speechSynthesis" in window)) return;
+
+      const d = STOPS[currentIdx][lang];
+      const raw = stripHtml(type === "story" ? d.story : d.blessing);
+      const text = raw.replace(/3Anağani|N3anağani|Tzanaağne/g, "Tsana Aghani");
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "tr" ? "tr-TR" : "en-US";
+      utter.rate = lang === "tr" ? 1.12 : 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const targetLang = lang === "tr" ? "tr" : "en";
+      const selectedVoice =
+        voices.find((v) => v.lang.startsWith(targetLang) && (v.name.includes("Google") || v.name.includes("Yelda") || v.name.includes("Emel"))) ||
+        voices.find((v) => v.lang.startsWith(targetLang));
+      if (selectedVoice) utter.voice = selectedVoice;
+
+      activeSpeech = type;
+      updateAudioButtons();
+      utter.onend = () => {
+        activeSpeech = null;
+        updateAudioButtons();
+      };
+      utter.onerror = () => {
+        activeSpeech = null;
+        updateAudioButtons();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
