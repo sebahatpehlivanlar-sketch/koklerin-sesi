@@ -1,0 +1,73 @@
+name: ElevenLabs seslendirme ve yayınlama
+
+on:
+  workflow_dispatch:
+    inputs:
+      generate_audio:
+        description: "ElevenLabs ile yeni veya değişen anlatımları seslendir (kredi kullanır)"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths-ignore:
+      - ".github/**"
+      - "scripts/**"
+
+concurrency:
+  group: koklerin-sesi-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generate ElevenLabs narration
+        if: github.event_name == 'workflow_dispatch' && inputs.generate_audio
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          ELEVENLABS_VOICE_TR_STORY: ${{ vars.ELEVENLABS_VOICE_TR_STORY }}
+          ELEVENLABS_VOICE_TR_BLESSING: ${{ vars.ELEVENLABS_VOICE_TR_BLESSING }}
+          ELEVENLABS_VOICE_EN_STORY: ${{ vars.ELEVENLABS_VOICE_EN_STORY }}
+          ELEVENLABS_VOICE_EN_BLESSING: ${{ vars.ELEVENLABS_VOICE_EN_BLESSING }}
+        run: node scripts/generate-voices.mjs
+      - name: Save generated audio
+        if: github.event_name == 'workflow_dispatch' && inputs.generate_audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add ElevenLabs narration audio"
+            git push origin HEAD:main
+          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare website
+        run: |
+          mkdir -p _site/audio
+          cp index.html _site/
+          cp -R audio/. _site/audio/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
