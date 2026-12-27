@@ -716,6 +716,14 @@
     function renderAll() {
       const stop = STOPS[currentIdx];
       const d = stop[lang];
+      const voiceFiles = window.ROOTS_VOICE_FILES || {};
+      const hasElevenLabs = ["story", "blessing"].some(type => {
+        const file = voiceFiles[stop.id + "-" + lang + "-" + type];
+        return file && file.text === spokenText(d, type, lang);
+      });
+      document.getElementById("aiNote").textContent = hasElevenLabs
+        ? (lang === "tr" ? "Yapay zekâ seslendirmesi: ElevenLabs. Yerel konuşmacı kaydı değildir." : "AI narration generated with ElevenLabs; not a local speaker recording.")
+        : (lang === "tr" ? "Seslendirme tarayıcı ses senteziyle üretilir; yerel konuşmacı kaydı değildir." : "Narration uses browser speech synthesis; it is not a local speaker recording.");
       applyTheme(stop.theme);
       renderNav();
 
