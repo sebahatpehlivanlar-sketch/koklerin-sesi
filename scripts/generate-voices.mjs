@@ -55,7 +55,13 @@ for (const task of tasks) {
       body: JSON.stringify({text:task.text,model_id:model}),
       signal: AbortSignal.timeout(120000)
     });
-    if (!response.ok) throw new Error("ElevenLabs returned HTTP "+response.status+" for "+task.name+". Check API key, voice availability and credits.");
+    if (!response.ok) {
+      // Log only structured error identifiers; never log response text or credentials.
+      const body = await response.json().catch(()=>({}));
+      const detail = body?.detail || {};
+      const labels = [detail.type,detail.code,detail.status].filter(v=>typeof v==="string" && /^[a-zA-Z0-9_-]{1,80}$/.test(v));
+      throw new Error("ElevenLabs returned HTTP "+response.status+" for "+task.name+(labels.length?" ["+labels.join(", ")+"]":"")+". Check API key, voice availability and credits.");
+    }
     const bytes = Buffer.from(await response.arrayBuffer());
     if (bytes.length<100 || !response.headers.get("content-type")?.includes("audio/")) throw new Error("Invalid audio for "+task.name);
     await fs.writeFile(file+".tmp",bytes);
