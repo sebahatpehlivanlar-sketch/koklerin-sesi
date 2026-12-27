@@ -6,10 +6,10 @@ window.ROOTS_VOICE_FILES = {
     "hash": "5f23240c8f0badb0"
   },
   "rize-tr-blessing": {
-    "text": "Yeni yılınız sağlık, bereket ve huzur getirsin; evinizden aş, ocağınızdan ateş, sofranızdan mısır ekmeği ve muhabbet eksik olmasın!",
+    "text": "Yeni yılınız sağlık, bereket ve huzur getirsin; evinizden sıcak yemek, ocağınızdan ateş, sofranızdan mısır ekmeği ve muhabbet eksik olmasın!",
     "provider": "TTSMaker",
     "voice": "Emel",
-    "hash": "1fd651a822132542"
+    "hash": "d115542433786749"
   },
   "cayeli-tr-story": {
     "text": "Çayeli'nde Kalandar akşamları komşu evlerin ziyaret edildiği, büyüklerin hayır dualarının alındığı ve evdeki kışlık ikramların paylaşıldığı bir gecedir. Yerel anlatılarda maskeli/kostümlü Koncolos figürleri de yer bulur; kapıya bırakılan torbalara elma, ceviz, fındık ve mısır konur.",
