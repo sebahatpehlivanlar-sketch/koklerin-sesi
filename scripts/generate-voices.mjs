@@ -55,8 +55,8 @@ if (!dry) {
     }
     // One preview request per role. No paid-plan upgrade or external billing action.
     const designed=await elevenJson("POST","/v1/text-to-voice/design",{
-      voice_description:spec.description,model_id:"eleven_ttv_v4",text:previewText,
-      guidance_scale:5,stream_previews:true
+      voice_description:spec.description,model_id:"eleven_multilingual_ttv_v2",text:previewText,
+      stream_previews:false
     });
     const preview=designed.previews?.find(v=>v.language==="tr"&&v.generated_voice_id) || designed.previews?.find(v=>v.generated_voice_id);
     if(!preview?.generated_voice_id)throw new Error("No preview received for "+kind);
